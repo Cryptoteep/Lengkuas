@@ -1,11 +1,11 @@
-# Grammar Specifications for LengkuasSFL
+# Grammar Specifications for Lengkuas
 
-This Document outlines the grammar rules for the `LengkuasSFL` programming language, derived from the [Documentation](https://github.com/TheSkyler-Dev/LengkuasSFL/blob/main/Doc/A-Tour-of-LengkuasSFL.md) and the [ANTLR grammar definition](https://github.com/TheSkyler-Dev/LengkuasSFL/blob/main/Grammar/LengkuasSFL.g4).
+This Document outlines the grammar rules for the `Lengkuas` programming language, derived from the [Documentation](https://github.com/TheSkyler-Dev/Lengkuas/blob/main/Doc/A-Tour-of-Lengkuas.md) and the [ANTLR grammar definition](https://github.com/TheSkyler-Dev/Lengkuas/blob/main/Grammar/Lengkuas.g4).
 
 ---
 
 # Overview
-The `LengkuasSFL` (`Lengkuas Sensor Filter Language`) language is a domain-specific programming language designed for sensor preprocessing in embedded systems and other sensor systems. It emphasizes a simple syntax and style for manipulating sensor data streams.
+The `Lengkuas` (`Lengkuas Sensor Filter Language`) language is a domain-specific programming language designed for sensor preprocessing in embedded systems and other sensor systems. It emphasizes a simple syntax and style for manipulating sensor data streams.
 
 ---
 
@@ -49,7 +49,7 @@ The `LengkuasSFL` (`Lengkuas Sensor Filter Language`) language is a domain-speci
 
 ## Program Structure
 
-A LengkuasSFL program consists of zero or more statements:
+A Lengkuas program consists of zero or more statements:
 
 ```
 program: (statement)* EOF;
@@ -86,7 +86,7 @@ dataType: 'str' | 'i32' | 'i64' | 'f32' | 'f64' | 'bool' | 'dstream';
 ```
 
 Example:
-```LengkuasSFL
+```Lengkuas
 f64 MyVar = 9.81
 const f64 pi = 3.141593
 dstream MySensor = GPIO_PIN_17
@@ -143,7 +143,7 @@ templateLiteral: STRING ('$' IDENTIFIER | '${' expression '}$')*;
 
 Arrays are declared using the `arr` keyword. Push and pop operations are supported.
 
-```LengkuasSFL
+```Lengkuas
 f64 arr MyArr = [nil]
 MyArr.push(MySensor)
 MyArr.pop([<index>])
@@ -156,7 +156,7 @@ ioOperation: functionCall;
 ```
 
 Examples:
-```LengkuasSFL
+```Lengkuas
 msgOut("Hello World!")
 msgIn(var)
 ```
@@ -216,7 +216,7 @@ parameter: dataType IDENTIFIER;
 ```
 
 Example:
-```LengkuasSFL
+```Lengkuas
 fun myFunc(i32 x, f64 y) -> i32:
     ret 0
 endfun
@@ -232,7 +232,7 @@ asyncBlock:
 ```
 
 Example:
-```LengkuasSFL
+```Lengkuas
 desync myAsyncFunc(MySensor) -> f64:
     ~async logic here
     ret FilteredData
@@ -278,7 +278,7 @@ returnStatement: 'ret' expression?;
 
 # Example Program
 
-```LengkuasSFL
+```Lengkuas
 sstream MySensor = GPIO_PIN_17
 f64 arr MyArr = [nil]
 
@@ -313,5 +313,5 @@ endfun
 
 # References
 
-- [A Tour of LengkuasSFL](https://github.com/TheSkyler-Dev/LengkuasSFL/blob/main/Doc/A-Tour-of-LengkuasSFL.md)
-- [LengkuasSFL.g4 Grammar](https://github.com/TheSkyler-Dev/LengkuasSFL/blob/main/Grammar/LengkuasSFL.g4)
+- [A Tour of Lengkuas](https://github.com/TheSkyler-Dev/Lengkuas/blob/main/Doc/A-Tour-of-Lengkuas.md)
+- [Lengkuas.g4 Grammar](https://github.com/TheSkyler-Dev/Lengkuas/blob/main/Grammar/Lengkuas.g4)

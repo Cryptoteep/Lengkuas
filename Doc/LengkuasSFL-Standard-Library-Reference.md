@@ -1,9 +1,9 @@
-# LengkuasSFL Standard Library Reference
-The LengkuasSFL standard library (stdlib) provides a set of built-in functions and keywords for sensor preprocessing, filtering, and communication.
+# Lengkuas Standard Library Reference
+The Lengkuas standard library (stdlib) provides a set of built-in functions and keywords for sensor preprocessing, filtering, and communication.
 It is designed to be lightweight, deterministic, and embedded-friendly while keeping code self-documenting and expressive.
 
 ## Design Philosophy
-LengkuasSFL is a procedural language.
+Lengkuas is a procedural language.
 Although certain syntax may look object-oriented (e.g. MySensor.temp(celcius)), it is **purely syntactic sugar**.
 Under the hood, such expressions are rewritten by the compiler as regular function calls:
 ```
