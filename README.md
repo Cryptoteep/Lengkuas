@@ -7,7 +7,7 @@ ___
 
 LengkuasSFL or simply Lengkuas is an open source, embedded domain specific scripting language for real-time sensor stream filtering and setting measurement scope limits in sensor systems like for example TinyML with sensor fusion.
 
-## The `LenguasSFL` Philosophy
+## The `LengkuasSFL` Philosophy
 
 LengkuasSFL aims to follow the following key characteristics:
 
