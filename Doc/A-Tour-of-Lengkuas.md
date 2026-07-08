@@ -1,12 +1,12 @@
 ### Why `Lengkuas`?
-Lengkuas (Lengkuas Sensor Filter Language) is a refernce to the Greater Galangal root and, beyond the "SFL" suffix, has no direct technical link to programming.
+Lengkuas (Lengkuas Sensor Filter Language) is a reference to the Greater Galangal root and, beyond the "SFL" suffix, has no direct technical link to programming.
 
 ### Design Philosophy
 Lengkuas is a procedural language. Although certain syntax may *look* object-oriented (e.g. MySensor.temp(celsius)), it is **purely syntactic sugar**. Under the hood, such expressions are rewritten by the compiler as regular function calls:
 ```
-MySensor.temp(celcius)
+MySensor.temp(celsius)
 ~becomes:
-temp(MySensor, celcius)
+temp(MySensor, celsius)
 ```
 This keeps Lengkuas deterministic and efficient while improving readability.
 
@@ -69,8 +69,8 @@ MyArr.push(MySensor) ~pushing a sensor stream to myArr
 ~deleting from an array
 MyArr.pop([<index>])
 ```
-Todeclare a dictionary, which stores data as key-value pairs and is useful for associating multiple sensors to their respective sensor IDs and sensor/filter function configuration.
-these use the `dict` keword and key-value-pairs are enclosed in curly braces. for a dictionary to take data of any type, the `any` keyword is used. Something like this:
+To declare a dictionary, which stores data as key-value pairs and is useful for associating multiple sensors to their respective sensor IDs and sensor/filter function configuration.
+These use the `dict` keyword and key-value-pairs are enclosed in curly braces. for a dictionary to take data of any type, the `any` keyword is used. Something like this:
 ```Lengkuas
 f64 dict MyDict = {"sensor_A_ID": nil, "sensor_B_ID": nil}
 ```
@@ -209,7 +209,7 @@ It is designed to be lightweight, deterministic, and embedded-friendly while kee
 
 | Function Signature          | Description                                                                                                                                                                                                      |
 | ------------------ |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `temp(<unit>)`     | Converts the reading from a temperature sensor `dstream` to the chosen unit. Vald units: `celsius`, `fahrenheit`, `kelvin`. Numeric limits are applied automatically. Example: `msgOut(tempProbe.temp(celsius))` |
+| `temp(<unit>)`     | Converts the reading from a temperature sensor `dstream` to the chosen unit. Valid units: `celsius`, `fahrenheit`, `kelvin`. Numeric limits are applied automatically. Example: `msgOut(tempProbe.temp(celsius))` |
 | `humidity(<unit>)` | Interprets humidity sensor data (e.g. %RH)                                                                                                                                                                       |
 | `pressure(<unit>)` | Converts pressure sensor data to target unit (e.g. `kPa`, `bar`)                                                                                                                                                 |
 
